@@ -95,7 +95,7 @@ const dotationsList = [
         name: "Association Lorraine d'Aide aux personnes Gravement Handicapées",
         year: 2023,
         city: "Nancy",
-        description: "Assurer l’accompagnement de personnes en situation de handicap entraînant une restriction conséquente de leur autonomie ou occasionnant une dépendance importante.", // à compléter
+        description: "Assurer l’accompagnement de personnes en situation de handicap entraînant une restriction conséquente de leur autonomie ou occasionnant une dépendance importante.",
         logo: {src: "alagh-logo.svg", alt: "Logo de l'ALAGH, Association Lorraine d'Aide aux personnes Gravement Handicapées"},
         url: "https://alagh.fr/",
     },
@@ -107,7 +107,7 @@ const dotationsList = [
         name: "BASIK ASSO",
         year: 2023,
         city: "Chaumont",
-        description: "", // à compléter
+        description: "Plus qu’un atelier, le Schmilblik est un espace d’expression, d’apprentissage, de liberté et d’échange. Chaque personne est invitée à partager ses connaissances autour d’une table et à apprendre dans un cadre bienveillant.",
         logo: {src: "basik-asso-logo.jpg", alt: "Logo du Schmilblick, atelier de BASIK ASSO"},
         url: "",
         reseau: "https://www.facebook.com/Schmilblikatelier/",
