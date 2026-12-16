@@ -95,7 +95,9 @@
                                         </blockquote>
                                         <figcaption>
                                             {% if asso.representant and asso.representant.nom %}
-                                                <cite>{{ asso.representant.nom }}</cite>{% if asso.representant.fonction %}, {{ asso.representant.fonction }}{% endif %} – {{ asso.name }}
+                                                {# Signature = colonne « Contact » du tableur Dotation ACCOLADE #}
+                                                <cite>{{ asso.representant.nom }}</cite>
+                                                {% if asso.representant.fonction %}<span class="dotation-card__fonction">{{ asso.representant.fonction }}</span>{% endif %}
                                             {% else %}
                                                 <cite>{{ asso.name }}</cite>
                                             {% endif %}
@@ -116,11 +118,8 @@
                             {% else %}
                                 {% if asso.dissoute %}
                                     <p class="dotation-card__pending">Cette association a depuis cessé son activité.</p>
-                                {% elif asso.realisations and asso.realisations | length %}
-                                    {# Retour déjà publié dans « Ce que le don a permis » : pas de mention « à venir » #}
-                                {% else %}
-                                    <p class="dotation-card__pending">Retour de l'association à venir.</p>
                                 {% endif %}
+                                {# Pas de mention « retour à venir » : sans réalisation, la fiche reste sobre #}
                             {% endif %}
 
                             {# Lien : site web en priorité, sinon page réseau social #}

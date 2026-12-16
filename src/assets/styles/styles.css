@@ -1202,12 +1202,34 @@ body > header.--dotation {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
-  gap: var(--space-lg);
+  columns: 380px;
+  column-gap: var(--space-lg);
 }
 #dotations .dotations-list > li {
   display: flex;
+  break-inside: avoid;
+  margin-bottom: var(--space-lg);
+}
+@supports (display: grid-lanes) {
+  #dotations .dotations-list {
+    display: grid-lanes;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+    gap: var(--space-lg);
+  }
+  #dotations .dotations-list > li {
+    margin-bottom: 0;
+  }
+}
+@supports (grid-template-rows: masonry) {
+  #dotations .dotations-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+    grid-template-rows: masonry;
+    gap: var(--space-lg);
+  }
+  #dotations .dotations-list > li {
+    margin-bottom: 0;
+  }
 }
 #dotations .dotations-empty {
   background-color: var(--surface-backgroundColor-secondary);
@@ -1280,11 +1302,23 @@ body > header.--dotation {
   margin: 0 0 var(--space-sm);
 }
 .dotation-card__temoignage {
-  position: relative;
   margin: 0;
-  padding: var(--space-md) var(--space-lg);
 }
-.dotation-card__temoignage::before, .dotation-card__temoignage::after {
+.dotation-card__temoignage blockquote {
+  position: relative;
+  margin: var(--space-md) 0;
+  padding: calc(24px + var(--space-xs)) 0;
+}
+.dotation-card__temoignage blockquote p {
+  margin: 0;
+  font-style: italic;
+  font-size: var(--fontSize-sm);
+  text-wrap: pretty;
+}
+.dotation-card__temoignage blockquote p + p {
+  margin-top: var(--space-sm);
+}
+.dotation-card__temoignage blockquote::before, .dotation-card__temoignage blockquote::after {
   position: absolute;
   display: block;
   content: "";
@@ -1293,26 +1327,15 @@ body > header.--dotation {
   background-repeat: no-repeat;
   background-size: contain;
 }
-.dotation-card__temoignage::before {
+.dotation-card__temoignage blockquote::before {
   top: 0;
   left: 0;
   background-image: url("/assets/svgs/picto-guillemet-ouvrante.svg");
 }
-.dotation-card__temoignage::after {
+.dotation-card__temoignage blockquote::after {
   bottom: 0;
   right: 0;
   background-image: url("/assets/svgs/picto-guillemet-fermante.svg");
-}
-.dotation-card__temoignage blockquote {
-  margin: 0;
-}
-.dotation-card__temoignage blockquote p {
-  margin: 0;
-  font-style: italic;
-  font-size: var(--fontSize-sm);
-}
-.dotation-card__temoignage blockquote p + p {
-  margin-top: var(--space-sm);
 }
 .dotation-card__temoignage figcaption {
   margin-top: var(--space-sm);
@@ -1321,9 +1344,13 @@ body > header.--dotation {
   text-align: right;
 }
 .dotation-card__temoignage figcaption cite {
+  display: block;
   font-style: normal;
   font-weight: var(--fontWeight-bold);
   color: var(--text-color-default);
+}
+.dotation-card__fonction {
+  display: block;
 }
 .dotation-card__pending {
   margin: 0;
@@ -1363,9 +1390,6 @@ body > header.--dotation {
     flex-direction: column;
     align-items: flex-start;
     row-gap: var(--space-sm);
-  }
-  .dotation-card__temoignage {
-    padding: var(--space-md) var(--space-md);
   }
 }
 @container body (min-width: 1400px) {

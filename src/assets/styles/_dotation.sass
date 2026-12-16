@@ -28,13 +28,32 @@ body > header.--dotation
 
 // Liste des associations
 #dotations
+  // Grille masonry
+  // Base (tous navigateurs) : colonnes CSS, cartes empilées sans trou
+  // Amélioration : masonry natif (grid-lanes / grid masonry) qui garde l'ordre de lecture par ligne
   .dotations-list
     +list-reset
-    display: grid
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr))
-    gap: var(--space-lg)
+    columns: 380px
+    column-gap: var(--space-lg)
     > li
       display: flex
+      break-inside: avoid
+      margin-bottom: var(--space-lg)
+
+    @supports (display: grid-lanes)
+      display: grid-lanes
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr))
+      gap: var(--space-lg)
+      > li
+        margin-bottom: 0
+
+    @supports (grid-template-rows: masonry)
+      display: grid
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr))
+      grid-template-rows: masonry
+      gap: var(--space-lg)
+      > li
+        margin-bottom: 0
 
   .dotations-empty
     +card(var(--space-lg))
@@ -100,10 +119,21 @@ body > header.--dotation
 
   // Témoignage avec les guillemets graphiques de la charte
   &__temoignage
-    position: relative
     margin: 0
-    padding: var(--space-md) var(--space-lg)
-    &::before, &::after
+    // Guillemets autour de la citation seule (hors figcaption)
+    // Texte en pleine largeur : les guillemets (30x24) sont dégagés en haut et en bas uniquement
+    blockquote
+      position: relative
+      margin: var(--space-md) 0
+      padding: calc(24px + var(--space-xs)) 0
+      p
+        margin: 0
+        font-style: italic
+        font-size: var(--fontSize-sm)
+        text-wrap: pretty
+        & + p
+          margin-top: var(--space-sm)
+    blockquote::before, blockquote::after
       position: absolute
       display: block
       content: ""
@@ -111,31 +141,27 @@ body > header.--dotation
       height: 24px
       background-repeat: no-repeat
       background-size: contain
-    &::before
+    blockquote::before
       top: 0
       left: 0
       background-image: url("/assets/svgs/picto-guillemet-ouvrante.svg")
-    &::after
+    blockquote::after
       bottom: 0
       right: 0
       background-image: url("/assets/svgs/picto-guillemet-fermante.svg")
-    blockquote
-      margin: 0
-      p
-        margin: 0
-        font-style: italic
-        & + p
-          margin-top: var(--space-sm)
-        font-size: var(--fontSize-sm)
     figcaption
       margin-top: var(--space-sm)
       font-size: var(--fontSize-xs)
       color: var(--color-neutre-light)
       text-align: right
       cite
+        display: block
         font-style: normal
         font-weight: var(--fontWeight-bold)
         color: var(--text-color-default)
+
+  &__fonction
+    display: block
 
   &__pending
     margin: 0
@@ -173,5 +199,3 @@ body > header.--dotation
       flex-direction: column
       align-items: flex-start
       row-gap: var(--space-sm)
-    &__temoignage
-      padding: var(--space-md) var(--space-md)

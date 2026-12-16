@@ -50,6 +50,7 @@ const dotationsList = [
     // ---------- 2023 ----------
     {
         slug: "petits-debrouillards-grand-est",
+        representant: {nom: "Laura Suffissais", fonction: "Directrice des Petits Débrouillards Grand Est"},
         rna: {numero: "W543001749", badge: "badge-rna-les-petits-debrouillards-W543001749.svg", url: "https://www.repertoire-national-des-associations.fr/browse/54300-luneville/centres-de-loisirs-clubs-de-loisirs-multiples/W543001749/les-petits-debrouillards-grand-est"},
         published: true,
         name: "Les Petits Débrouillards Grand Est",
@@ -73,6 +74,7 @@ const dotationsList = [
     },
     {
         slug: "trisomie-21-meurthe-et-moselle",
+        representant: {nom: "Vincent Bradel", fonction: "Président de l'association"},
         rna: {numero: "W543002864", badge: "badge-rna-trisomie21-meurthe-et-moselle-W543002864.svg", url: "https://www.repertoire-national-des-associations.fr/browse/54000-nancy/aide-sociale-aux-personnes-en-situation-de-handicap/W543002864/trisomie-21-meurthe-et-moselle-groupe-d-etude-pour-l-insertion-sociale-des-personnes-porteuses-d-une-trisomie-21"},
         published: true,
         name: "Trisomie 21 Meurthe-et-Moselle",
@@ -93,12 +95,13 @@ const dotationsList = [
         name: "Association Lorraine d'Aide aux personnes Gravement Handicapées",
         year: 2023,
         city: "Nancy",
-        description: "", // à compléter
+        description: "Assurer l’accompagnement de personnes en situation de handicap entraînant une restriction conséquente de leur autonomie ou occasionnant une dépendance importante.", // à compléter
         logo: {src: "alagh-logo.svg", alt: "Logo de l'ALAGH, Association Lorraine d'Aide aux personnes Gravement Handicapées"},
         url: "https://alagh.fr/",
     },
     {
         slug: "basik-asso",
+        representant: {nom: "Ambre Domprobst", fonction: "Régie Générale / Secrétariat"},
         rna: {numero: "W521006137", badge: "badge-rna-basik-asso-W521006137.svg", url: "https://www.repertoire-national-des-associations.fr/browse/52000-chaumont/chant-choral-musique/W521006137/ba-sik-asso"},
         published: true,
         name: "BASIK ASSO",
@@ -113,6 +116,7 @@ const dotationsList = [
     // ---------- 2024 ----------
     {
         slug: "cubi-production",
+        representant: {nom: "Johanna", fonction: "Pour le Memô"},
         rna: {numero: "W543001655", badge: "badge-rna-cubi-production-W543001655.svg", url: "https://www.repertoire-national-des-associations.fr/browse/54320-maxeville/theatre-marionnettes-cirque-spectacles-de-variete/W543001655/cu-bi-production"},
         published: true,
         name: "CUBI PRODUCTION",
@@ -129,6 +133,7 @@ const dotationsList = [
     },
     {
         slug: "les-poolettes",
+        representant: {nom: "Laetitia", fonction: "pour Les PoOlettes"},
         rna: {numero: "A2009SAB000004", badge: "badge-rna-les-poolettes-A2009SAB000004.svg", width: 145, url: "https://www.repertoire-national-des-associations.fr/browse/57930-fenetrange/danse/A2009SAB000004/les-poolettes"},
         published: true,
         name: "Les Poolettes",
