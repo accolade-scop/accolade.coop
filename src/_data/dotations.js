@@ -147,6 +147,21 @@ const dotationsList = [
         ],
     },
 
+    // ---------- 2026 ----------
+    {
+        slug: "la-passerelle-52",
+        representant: {nom: "Céline Perret", fonction: "Présidente de la Passerelle 52"},
+        rna: {numero: "W521000464", badge: "badge-rna-passerelle-52-W521000464.svg", url: "https://www.repertoire-national-des-associations.fr/browse/52000-chaumont/aide-aux-personnes-en-danger-solitude-desespoir-soutien-psychologique-et-moral/W521000464/la-passerelle"},
+        published: true,
+        name: "La Passerelle 52",
+        year: 2026,
+        city: "Chaumont",
+        description: "Lutte activement au quotidien contre l'isolement social des personnes majeures, et recrée des liens avec les acteurs sociaux, médico-sociaux et institutionnels ainsi qu'avec la société civile.",
+        logo: {src: "la-passerelle-logo.png", alt: "Logo de l'association La Passerelle 52"},
+        url: "https://lapasserelle52.fr/",
+        reseau: "https://www.facebook.com/LaPasserelle52",
+    },
+
     /* MODÈLE DE FICHE COMPLÈTE (à titre d'exemple)
     {
         slug: "association-exemple",
