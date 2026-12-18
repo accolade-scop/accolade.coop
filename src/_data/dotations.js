@@ -63,6 +63,7 @@ const dotationsList = [
     },
     {
         slug: "un-toit-pour-les-migrants",
+        representant: {nom: "Brigitte Delacourt", fonction: "Trésorière"},
         rna: {numero: "W543003755", badge: "badge-rna-un-toit-pour-les-migrants-W543003755.svg", url: "https://www.repertoire-national-des-associations.fr/browse/54000-nancy/aide-aux-refugies-et-aux-immigres-hors-defense-de-droits-fondamentaux/W543003755/un-toit-pour-les-migrants"},
         published: true,
         name: "Un Toit pour les Migrants",
@@ -71,6 +72,9 @@ const dotationsList = [
         description: "Offrir un accueil digne aux personnes migrantes sur le secteur de Nancy, quelle que soit leur situation administrative.",
         logo: {src: "un-toit-pour-les-migrants-logo.png", alt: "Logo de l'association Un Toit pour les Migrants"},
         url: "https://www.un-toit-pour-les-migrants.com/",
+        realisations: [
+            "Arrivé en hiver, le don nous a permis d'aider 5 familles avec enfants à payer leurs factures d'énergie, sans ces aides plusieurs étaient menacées de coupure ou de baisse de fourniture d'électricité ce qui est particulièrement compliqué à vivre en cette période. Il faut rappeler que le titre de séjour conditionne les aides sociales, la possibilité d'avoir un logement social et l'autorisation de travailler…",
+        ],
     },
     {
         slug: "trisomie-21-meurthe-et-moselle",
