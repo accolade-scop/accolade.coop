@@ -1,0 +1,193 @@
+{# =========================================================
+   Rubrique « Dotation ACCOLADE »
+   Données : /src/_data/dotations.js (entrées published: true)
+   Styles  : /src/assets/styles/_dotation.sass
+   ========================================================= #}
+
+{% set dotationsPubliees = dotations | selectattr("published") %}
+
+<header class="--width-nav --dotation" style="background-image: var(--url-backgroundImage-dotation)">
+
+    <a href="/index.html" title="Aller à la page d'accueil">Accueil</a>
+
+    <section>
+        <div>
+            Createurs engages
+            <small>Web <span>&</span> Graphisme</small>
+        </div>
+    </section>
+
+    <div class="spacer"></div>
+
+    <aside>
+
+        <h1><small>Dotation Accolade</small></h1>
+
+        <p>
+            Coopérative engagée, Accolade reverse 10&nbsp;% de ses bénéfices à des associations.
+            <br/><br/>
+            Découvrez celles que nous avons soutenues et ce que ce don leur a permis de réaliser.
+        </p>
+
+    </aside>
+
+</header>
+
+<main class="container">
+
+    <!-- SECTION ENGAGEMENT -->
+    <section id="dotation-intro" aria-labelledby="dotation-intro-title">
+
+        <h2 id="dotation-intro-title">Un engagement solidaire<small>10 % des bénéfices reversés</small></h2>
+
+        <p>
+            En tant que SCOP, Accolade soutient les projets locaux et les initiatives qui améliorent la vie de
+            celles et ceux qui nous entourent. Une part de nos bénéfices est ainsi reversée à des
+            associations. Nous leur avons demandé ce que ce coup de pouce avait rendu possible&nbsp;: voici leurs
+            réponses.
+        </p>
+
+    </section>
+
+    <!-- SECTION ASSOCIATIONS -->
+    <section id="dotations" aria-labelledby="dotations-title">
+
+        <h2 id="dotations-title">Les associations<small>et leurs retours</small></h2>
+
+        {% if dotationsPubliees | length %}
+
+            <ul class="dotations-list" role="list">
+
+                {% for asso in dotationsPubliees %}
+                    <li>
+                        <article id="{{ asso.slug }}" class="dotation-card" aria-labelledby="{{ asso.slug }}-title">
+
+                            <header class="dotation-card__header">
+                                {% if asso.logo %}
+                                    <img class="dotation-card__logo dotation-card__logo--{{ asso.slug }}"
+                                         src="/assets/imgs/dotations/{{ asso.logo.src }}"
+                                         alt="{{ asso.logo.alt }}"
+                                         width="120" height="80" loading="lazy" decoding="async"/>
+                                {% endif %}
+
+                                <div>
+                                    <h3 id="{{ asso.slug }}-title">{{ asso.name }}</h3>
+                                    <p class="dotation-card__meta">
+                                        Dotation <time datetime="{{ asso.year }}">{{ asso.year }}</time>
+                                        {% if asso.city %}<span aria-hidden="true">•</span> {{ asso.city }}{% endif %}
+                                    </p>
+                                </div>
+                            </header>
+
+                            {% if asso.description %}
+                                <p class="dotation-card__description">{{ asso.description }}</p>
+                            {% endif %}
+
+                            {% if asso.realisations and asso.realisations | length %}
+                                <section class="dotation-card__realisations" aria-labelledby="{{ asso.slug }}-realisations">
+                                    <h4 id="{{ asso.slug }}-realisations">Ce que le don a permis</h4>
+                                    {# Parole d'un représentant de l'association (repli : nom de l'association) #}
+                                    <figure class="dotation-card__temoignage">
+                                        <blockquote>
+                                            {% for paragraph in asso.realisations %}
+                                                <p>{{ paragraph }}</p>
+                                            {% endfor %}
+                                        </blockquote>
+                                        <figcaption>
+                                            {% if asso.representant and asso.representant.nom %}
+                                                {# Signature = colonne « Contact » du tableur Dotation ACCOLADE #}
+                                                <cite>{{ asso.representant.nom }}</cite>
+                                                {% if asso.representant.fonction %}<span class="dotation-card__fonction">{{ asso.representant.fonction }}</span>{% endif %}
+                                            {% else %}
+                                                <cite>{{ asso.name }}</cite>
+                                            {% endif %}
+                                        </figcaption>
+                                    </figure>
+                                </section>
+                            {% endif %}
+
+                            {% if asso.temoignage %}
+                                <figure class="dotation-card__temoignage">
+                                    <blockquote>
+                                        <p>{{ asso.temoignage.quote }}</p>
+                                    </blockquote>
+                                    <figcaption>
+                                        <cite>{{ asso.temoignage.author }}</cite>{% if asso.temoignage.role %}, {{ asso.temoignage.role }}{% endif %}
+                                    </figcaption>
+                                </figure>
+                            {% else %}
+                                {% if asso.dissoute %}
+                                    <p class="dotation-card__pending">Cette association a depuis cessé son activité.</p>
+                                {% endif %}
+                                {# Pas de mention « retour à venir » : sans réalisation, la fiche reste sobre #}
+                            {% endif %}
+
+                            {# Lien : site web en priorité, sinon page réseau social #}
+                            {% set lienAsso = asso.url or asso.reseau %}
+                            {% if lienAsso %}
+                                <a class="btn btn-tag dotation-card__link" href="{{ lienAsso }}" target="_blank" rel="noopener"
+                                   title="{% if asso.url %}Visiter le site{% else %}Voir la page{% endif %} de {{ asso.name }} (nouvel onglet)">Découvrir l'association</a>
+                            {% endif %}
+
+                            {# Badge RNA : lien vers la fiche officielle sur le Répertoire national des associations #}
+                            {% if asso.rna %}
+                                <a class="dotation-card__rna" href="{{ asso.rna.url }}" target="_blank" rel="noopener">
+                                    {# Badge servi par le RNA : https://www.repertoire-national-des-associations.fr/badge/{numéro}.svg #}
+                                    <img src="https://www.repertoire-national-des-associations.fr/badge/{{ asso.rna.numero }}.svg"
+                                         alt="Fiche de {{ asso.name }} au Répertoire national des associations (RNA {{ asso.rna.numero }}), nouvel onglet"
+                                         width="{{ asso.rna.width or 124 }}" height="20" loading="lazy" decoding="async"/>
+                                </a>
+                            {% endif %}
+
+                        </article>
+                    </li>
+                {% endfor %}
+
+            </ul>
+
+        {% else %}
+
+            <p class="dotations-empty">Les retours de nos associations arrivent bientôt.</p>
+
+        {% endif %}
+
+    </section>
+
+    <!-- SECTION CONTACT -->
+    <section id="contact">
+
+        <h2>Vous avez un projet ?</h2>
+
+        <h3>N’hesitez pas a nous
+            <a class="btn btn-page-nav" href="/pages/contact.html" title="Prenez contact par email">Contacter</a>
+        </h3>
+
+    </section>
+
+</main>
+
+{# Données structurées (SEO) : liste des associations soutenues #}
+{% if dotationsPubliees | length %}
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Associations soutenues par la Scop Accolade",
+    "itemListElement": [
+        {% for asso in dotationsPubliees %}
+        {
+            "@type": "ListItem",
+            "position": {{ loop.index }},
+            "item": {
+                "@type": "NGO",
+                "name": {{ asso.name | dump | safe }}{% if asso.description %},
+                "description": {{ asso.description | dump | safe }}{% endif %}{% if asso.url %},
+                "url": {{ asso.url | dump | safe }}{% endif %}{% if asso.reseau %},
+                "sameAs": [{{ asso.reseau | dump | safe }}]{% endif %}
+            }
+        }{% if not loop.last %},{% endif %}
+        {% endfor %}
+    ]
+}
+</script>
+{% endif %}

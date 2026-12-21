@@ -1,0 +1,201 @@
+/* ------ Rubrique « Dotation ACCOLADE » -------- */
+
+@use "./mixins" as *
+
+// Fond derrière le logo, par association (clé = slug dans _data/dotations.js)
+$dotation-logo-backgrounds: ("petits-debrouillards-grand-est": #fbed21, "basik-asso": black)
+
+// Image de header : visuel N&B sombre (2514x1438 + version smart 678x352)
+body
+  --url-backgroundImage-dotation: url('/assets/imgs/dotation-background.jpg')
+  --url-backgroundImage-dotation-smart: url('/assets/imgs/dotation-background-smart.jpg')
+
++body-max(680px)
+  body
+    --url-backgroundImage-dotation: var(--url-backgroundImage-dotation-smart)
+
+
+// Cadrage : cœur + main dans la bande visible du header
+body > header.--dotation
+  background-position: center 58%
+
+// Introduction
+#dotation-intro
+  max-width: 980px
+  > p
+    font-size: var(--fontSize-defaut)
+
+
+// Liste des associations
+#dotations
+  // Grille masonry
+  // Base (tous navigateurs) : colonnes CSS, cartes empilées sans trou
+  // Amélioration : masonry natif (grid-lanes / grid masonry) qui garde l'ordre de lecture par ligne
+  .dotations-list
+    +list-reset
+    columns: 380px
+    column-gap: var(--space-lg)
+    > li
+      display: flex
+      break-inside: avoid
+      margin-bottom: var(--space-lg)
+
+    @supports (display: grid-lanes)
+      display: grid-lanes
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr))
+      gap: var(--space-lg)
+      > li
+        margin-bottom: 0
+
+    @supports (grid-template-rows: masonry)
+      display: grid
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr))
+      grid-template-rows: masonry
+      gap: var(--space-lg)
+      > li
+        margin-bottom: 0
+
+  .dotations-empty
+    +card(var(--space-lg))
+    text-align: center
+    font-style: italic
+    color: var(--color-neutre-light)
+
+
+// Fiche association
+.dotation-card
+  +card(var(--space-lg))
+  +flex(column, nowrap, flex-start, stretch)
+  row-gap: var(--space-md)
+  width: 100%
+  border-top: 3px solid var(--color-green)
+  // l'ancre (#slug) ne passe pas sous le menu fixe
+  scroll-margin-top: 100px
+  &:target
+    outline: 1px solid var(--color-green)
+    outline-offset: var(--space-xs)
+
+  &__header
+    +flex(row, nowrap, flex-start, center)
+    column-gap: var(--space-md)
+    h3
+      color: var(--text-color-primary)
+      line-height: var(--lineHeight-sm)
+      margin: 0
+
+  // cadre 3:2 : convient aux logos carrés comme horizontaux
+  &__logo
+    flex: 0 0 auto
+    width: 120px
+    height: 80px
+    object-fit: contain
+    background-color: var(--color-white)
+    padding: var(--space-xs)
+
+    // Fond spécifique aux logos clairs / transparents (modificateur = slug de l'association)
+    @each $slug, $bg in $dotation-logo-backgrounds
+      &--#{$slug}
+        background-color: $bg
+
+  &__meta
+    margin: var(--space-xs) 0 0
+    font-size: var(--fontSize-xs)
+    text-transform: uppercase
+    color: var(--color-neutre-light)
+
+  &__description
+    margin: 0
+    color: var(--color-neutre-medium)
+    font-size: var(--fontSize-defaut)
+
+  &__realisations
+    h4
+      font-size: var(--fontSize-sm)
+      color: var(--text-color-accent)
+      margin: 0 0 var(--space-sm)
+    p
+      font-size: var(--fontSize-sm)
+      margin: 0 0 var(--space-sm)
+
+  // Témoignage avec les guillemets graphiques de la charte
+  &__temoignage
+    margin: 0
+    // Guillemets autour de la citation seule (hors figcaption)
+    // Texte en pleine largeur : les guillemets (30x24) sont dégagés en haut et en bas uniquement
+    blockquote
+      position: relative
+      margin: var(--space-md) 0
+      padding: calc(24px + var(--space-xs)) 0
+      p
+        margin: 0
+        font-style: italic
+        font-size: var(--fontSize-sm)
+        text-wrap: pretty
+        & + p
+          margin-top: var(--space-sm)
+    blockquote::before, blockquote::after
+      position: absolute
+      display: block
+      content: ""
+      width: 30px
+      height: 24px
+      background-repeat: no-repeat
+      background-size: contain
+    blockquote::before
+      top: 0
+      left: 0
+      background-image: url("/assets/svgs/picto-guillemet-ouvrante.svg")
+    blockquote::after
+      bottom: 0
+      right: 0
+      background-image: url("/assets/svgs/picto-guillemet-fermante.svg")
+    figcaption
+      margin-top: var(--space-sm)
+      font-size: var(--fontSize-xs)
+      color: var(--color-neutre-light)
+      text-align: right
+      cite
+        display: block
+        font-style: normal
+        font-weight: var(--fontWeight-bold)
+        color: var(--text-color-default)
+
+  &__fonction
+    display: block
+
+  &__pending
+    margin: 0
+    font-size: var(--fontSize-sm)
+    font-style: italic
+    color: var(--color-neutre-medium)
+
+  &__link
+    align-self: flex-end
+    margin-top: auto
+    &:focus-visible
+      outline: 2px solid var(--color-green)
+      outline-offset: 2px
+
+  // Badge RNA sous le bouton « Découvrir l'association »
+  &__rna
+    align-self: flex-end
+    display: block
+    line-height: 0
+    margin-top: var(--space-xs)
+    img
+      display: block
+      height: 20px
+      width: auto
+    &:focus-visible
+      outline: 2px solid var(--color-green)
+      outline-offset: 2px
+
+
+// Responsive
++body-max(680px)
+  .dotation-card
+    padding: var(--space-md)
+    &__header
+      flex-direction: column
+      align-items: flex-start
+      row-gap: var(--space-sm)

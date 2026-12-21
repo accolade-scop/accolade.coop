@@ -1176,6 +1176,222 @@ ul.bulleted-list > li::before {
   color: var(--color-neutre-darker);
 }
 
+/* ------ Mixins réutilisables -------- */ /* ------ Rubrique « Dotation ACCOLADE » -------- */
+body {
+  --url-backgroundImage-dotation: url("/assets/imgs/dotation-background.jpg");
+  --url-backgroundImage-dotation-smart: url("/assets/imgs/dotation-background-smart.jpg");
+}
+
+@container body (max-width: 680px) {
+  body {
+    --url-backgroundImage-dotation: var(--url-backgroundImage-dotation-smart);
+  }
+}
+body > header.--dotation {
+  background-position: center 58%;
+}
+
+#dotation-intro {
+  max-width: 980px;
+}
+#dotation-intro > p {
+  font-size: var(--fontSize-defaut);
+}
+
+#dotations .dotations-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  columns: 380px;
+  column-gap: var(--space-lg);
+}
+#dotations .dotations-list > li {
+  display: flex;
+  break-inside: avoid;
+  margin-bottom: var(--space-lg);
+}
+@supports (display: grid-lanes) {
+  #dotations .dotations-list {
+    display: grid-lanes;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+    gap: var(--space-lg);
+  }
+  #dotations .dotations-list > li {
+    margin-bottom: 0;
+  }
+}
+@supports (grid-template-rows: masonry) {
+  #dotations .dotations-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+    grid-template-rows: masonry;
+    gap: var(--space-lg);
+  }
+  #dotations .dotations-list > li {
+    margin-bottom: 0;
+  }
+}
+#dotations .dotations-empty {
+  background-color: var(--surface-backgroundColor-secondary);
+  padding: var(--space-lg);
+  text-align: center;
+  font-style: italic;
+  color: var(--color-neutre-light);
+}
+
+.dotation-card {
+  background-color: var(--surface-backgroundColor-secondary);
+  padding: var(--space-lg);
+  display: flex;
+  flex-flow: column nowrap;
+  justify-content: flex-start;
+  align-items: stretch;
+  row-gap: var(--space-md);
+  width: 100%;
+  border-top: 3px solid var(--color-green);
+  scroll-margin-top: 100px;
+}
+.dotation-card:target {
+  outline: 1px solid var(--color-green);
+  outline-offset: var(--space-xs);
+}
+.dotation-card__header {
+  display: flex;
+  flex-flow: row nowrap;
+  justify-content: flex-start;
+  align-items: center;
+  column-gap: var(--space-md);
+}
+.dotation-card__header h3 {
+  color: var(--text-color-primary);
+  line-height: var(--lineHeight-sm);
+  margin: 0;
+}
+.dotation-card__logo {
+  flex: 0 0 auto;
+  width: 120px;
+  height: 80px;
+  object-fit: contain;
+  background-color: var(--color-white);
+  padding: var(--space-xs);
+}
+.dotation-card__logo--petits-debrouillards-grand-est {
+  background-color: #fbed21;
+}
+.dotation-card__logo--basik-asso {
+  background-color: black;
+}
+.dotation-card__meta {
+  margin: var(--space-xs) 0 0;
+  font-size: var(--fontSize-xs);
+  text-transform: uppercase;
+  color: var(--color-neutre-light);
+}
+.dotation-card__description {
+  margin: 0;
+  color: var(--color-neutre-medium);
+  font-size: var(--fontSize-defaut);
+}
+.dotation-card__realisations h4 {
+  font-size: var(--fontSize-sm);
+  color: var(--text-color-accent);
+  margin: 0 0 var(--space-sm);
+}
+.dotation-card__realisations p {
+  font-size: var(--fontSize-sm);
+  margin: 0 0 var(--space-sm);
+}
+.dotation-card__temoignage {
+  margin: 0;
+}
+.dotation-card__temoignage blockquote {
+  position: relative;
+  margin: var(--space-md) 0;
+  padding: calc(24px + var(--space-xs)) 0;
+}
+.dotation-card__temoignage blockquote p {
+  margin: 0;
+  font-style: italic;
+  font-size: var(--fontSize-sm);
+  text-wrap: pretty;
+}
+.dotation-card__temoignage blockquote p + p {
+  margin-top: var(--space-sm);
+}
+.dotation-card__temoignage blockquote::before, .dotation-card__temoignage blockquote::after {
+  position: absolute;
+  display: block;
+  content: "";
+  width: 30px;
+  height: 24px;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+.dotation-card__temoignage blockquote::before {
+  top: 0;
+  left: 0;
+  background-image: url("/assets/svgs/picto-guillemet-ouvrante.svg");
+}
+.dotation-card__temoignage blockquote::after {
+  bottom: 0;
+  right: 0;
+  background-image: url("/assets/svgs/picto-guillemet-fermante.svg");
+}
+.dotation-card__temoignage figcaption {
+  margin-top: var(--space-sm);
+  font-size: var(--fontSize-xs);
+  color: var(--color-neutre-light);
+  text-align: right;
+}
+.dotation-card__temoignage figcaption cite {
+  display: block;
+  font-style: normal;
+  font-weight: var(--fontWeight-bold);
+  color: var(--text-color-default);
+}
+.dotation-card__fonction {
+  display: block;
+}
+.dotation-card__pending {
+  margin: 0;
+  font-size: var(--fontSize-sm);
+  font-style: italic;
+  color: var(--color-neutre-medium);
+}
+.dotation-card__link {
+  align-self: flex-end;
+  margin-top: auto;
+}
+.dotation-card__link:focus-visible {
+  outline: 2px solid var(--color-green);
+  outline-offset: 2px;
+}
+.dotation-card__rna {
+  align-self: flex-end;
+  display: block;
+  line-height: 0;
+  margin-top: var(--space-xs);
+}
+.dotation-card__rna img {
+  display: block;
+  height: 20px;
+  width: auto;
+}
+.dotation-card__rna:focus-visible {
+  outline: 2px solid var(--color-green);
+  outline-offset: 2px;
+}
+
+@container body (max-width: 680px) {
+  .dotation-card {
+    padding: var(--space-md);
+  }
+  .dotation-card__header {
+    flex-direction: column;
+    align-items: flex-start;
+    row-gap: var(--space-sm);
+  }
+}
 @container body (min-width: 1400px) {
   body > nav {
     right: calc((100dvw - 1400px) / 2);

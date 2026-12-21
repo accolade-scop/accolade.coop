@@ -1,0 +1,34 @@
+/* ------ Mixins réutilisables -------- */
+
+// Conteneur flex en une ligne de déclaration
+// ex : +flex(column, nowrap, flex-start, stretch)
+@mixin flex($direction: row, $wrap: nowrap, $justify: flex-start, $align: stretch)
+  display: flex
+  flex-flow: $direction $wrap
+  justify-content: $justify
+  align-items: $align
+
+// Carte sombre standard du site (fond noir + padding)
+@mixin card($padding: var(--space-lg))
+  background-color: var(--surface-backgroundColor-secondary)
+  padding: $padding
+
+// Liseré vert vertical (::before / ::after des grilles)
+@mixin green-line
+  justify-self: center
+  display: block
+  content: ""
+  width: 1px
+  height: 100%
+  background-color: var(--color-green)
+
+// Requête de conteneur sur le body (cohérent avec _responsivity)
+@mixin body-max($width)
+  @container body (max-width: #{$width})
+    @content
+
+// Remise à zéro d'une liste
+@mixin list-reset
+  list-style: none
+  margin: 0
+  padding: 0
