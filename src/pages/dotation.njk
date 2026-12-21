@@ -132,7 +132,8 @@
                             {# Badge RNA : lien vers la fiche officielle sur le Répertoire national des associations #}
                             {% if asso.rna %}
                                 <a class="dotation-card__rna" href="{{ asso.rna.url }}" target="_blank" rel="noopener">
-                                    <img src="/assets/imgs/dotations/badges-rna/{{ asso.rna.badge }}"
+                                    {# Badge servi par le RNA : https://www.repertoire-national-des-associations.fr/badge/{numéro}.svg #}
+                                    <img src="https://www.repertoire-national-des-associations.fr/badge/{{ asso.rna.numero }}.svg"
                                          alt="Fiche de {{ asso.name }} au Répertoire national des associations (RNA {{ asso.rna.numero }}), nouvel onglet"
                                          width="{{ asso.rna.width or 124 }}" height="20" loading="lazy" decoding="async"/>
                                 </a>

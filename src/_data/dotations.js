@@ -35,7 +35,9 @@
  * @property {boolean} [dissoute] - true si l'association n'existe plus (message dédié à la place du témoignage)
  * @property {string} [note] - Note interne (non affichée)
  * @property {{nom: string, fonction?: string}} [representant] - Représentant·e qui porte la parole « Ce que le don a permis » (repli : nom de l'association)
- * @property {{numero: string, badge: string, url: string, width?: number}} [rna] - Numéro RNA, badge (dans /assets/imgs/dotations/badges-rna/) et lien vers la fiche sur repertoire-national-des-associations.fr
+ * @property {{numero: string, url: string, width?: number}} [rna] - Numéro RNA et lien vers la fiche sur repertoire-national-des-associations.fr.
+ *   Le badge est chargé depuis https://www.repertoire-national-des-associations.fr/badge/{numero}.svg
+ *   (173×28 en général → 124×20 affiché ; renseigner width si le badge est plus large, ex. 145 pour un n° Alsace-Moselle)
  */
 
 /**
@@ -51,7 +53,7 @@ const dotationsList = [
     {
         slug: "petits-debrouillards-grand-est",
         representant: {nom: "Laura Suffissais", fonction: "Directrice des Petits Débrouillards Grand Est"},
-        rna: {numero: "W543001749", badge: "badge-rna-les-petits-debrouillards-W543001749.svg", url: "https://www.repertoire-national-des-associations.fr/browse/54300-luneville/centres-de-loisirs-clubs-de-loisirs-multiples/W543001749/les-petits-debrouillards-grand-est"},
+        rna: {numero: "W543001749", url: "https://www.repertoire-national-des-associations.fr/browse/54300-luneville/centres-de-loisirs-clubs-de-loisirs-multiples/W543001749/les-petits-debrouillards-grand-est"},
         published: true,
         name: "Les Petits Débrouillards Grand Est",
         year: 2023,
@@ -64,7 +66,7 @@ const dotationsList = [
     {
         slug: "un-toit-pour-les-migrants",
         representant: {nom: "Brigitte Delacourt", fonction: "Trésorière"},
-        rna: {numero: "W543003755", badge: "badge-rna-un-toit-pour-les-migrants-W543003755.svg", url: "https://www.repertoire-national-des-associations.fr/browse/54000-nancy/aide-aux-refugies-et-aux-immigres-hors-defense-de-droits-fondamentaux/W543003755/un-toit-pour-les-migrants"},
+        rna: {numero: "W543003755", url: "https://www.repertoire-national-des-associations.fr/browse/54000-nancy/aide-aux-refugies-et-aux-immigres-hors-defense-de-droits-fondamentaux/W543003755/un-toit-pour-les-migrants"},
         published: true,
         name: "Un Toit pour les Migrants",
         year: 2023,
@@ -79,7 +81,7 @@ const dotationsList = [
     {
         slug: "trisomie-21-meurthe-et-moselle",
         representant: {nom: "Vincent Bradel", fonction: "Président de l'association"},
-        rna: {numero: "W543002864", badge: "badge-rna-trisomie21-meurthe-et-moselle-W543002864.svg", url: "https://www.repertoire-national-des-associations.fr/browse/54000-nancy/aide-sociale-aux-personnes-en-situation-de-handicap/W543002864/trisomie-21-meurthe-et-moselle-groupe-d-etude-pour-l-insertion-sociale-des-personnes-porteuses-d-une-trisomie-21"},
+        rna: {numero: "W543002864", url: "https://www.repertoire-national-des-associations.fr/browse/54000-nancy/aide-sociale-aux-personnes-en-situation-de-handicap/W543002864/trisomie-21-meurthe-et-moselle-groupe-d-etude-pour-l-insertion-sociale-des-personnes-porteuses-d-une-trisomie-21"},
         published: true,
         name: "Trisomie 21 Meurthe-et-Moselle",
         year: 2023,
@@ -94,7 +96,7 @@ const dotationsList = [
     },
     {
         slug: "alagh",
-        rna: {numero: "W543003213", badge: "badge-rna-alagh-W543003213.svg", url: "https://www.repertoire-national-des-associations.fr/browse/54000-nancy/etablissements-et-services-pour-enfants-handicapes-etablissements-et-services-pour-adultes-handicapes-y-compris-les-cat-centres-d-aide-par-le-travail/W543003213/association-lorraine-d-aide-aux-personnes-gravement-handicapees-alagh"},
+        rna: {numero: "W543003213", url: "https://www.repertoire-national-des-associations.fr/browse/54000-nancy/etablissements-et-services-pour-enfants-handicapes-etablissements-et-services-pour-adultes-handicapes-y-compris-les-cat-centres-d-aide-par-le-travail/W543003213/association-lorraine-d-aide-aux-personnes-gravement-handicapees-alagh"},
         published: true,
         name: "Association Lorraine d'Aide aux personnes Gravement Handicapées",
         year: 2023,
@@ -106,7 +108,7 @@ const dotationsList = [
     {
         slug: "basik-asso",
         representant: {nom: "Ambre Domprobst", fonction: "Régie Générale / Secrétariat"},
-        rna: {numero: "W521006137", badge: "badge-rna-basik-asso-W521006137.svg", url: "https://www.repertoire-national-des-associations.fr/browse/52000-chaumont/chant-choral-musique/W521006137/ba-sik-asso"},
+        rna: {numero: "W521006137", url: "https://www.repertoire-national-des-associations.fr/browse/52000-chaumont/chant-choral-musique/W521006137/ba-sik-asso"},
         published: true,
         name: "BASIK ASSO",
         year: 2023,
@@ -121,7 +123,7 @@ const dotationsList = [
     {
         slug: "cubi-production",
         representant: {nom: "Johanna", fonction: "Pour le Memô"},
-        rna: {numero: "W543001655", badge: "badge-rna-cubi-production-W543001655.svg", url: "https://www.repertoire-national-des-associations.fr/browse/54320-maxeville/theatre-marionnettes-cirque-spectacles-de-variete/W543001655/cu-bi-production"},
+        rna: {numero: "W543001655", url: "https://www.repertoire-national-des-associations.fr/browse/54320-maxeville/theatre-marionnettes-cirque-spectacles-de-variete/W543001655/cu-bi-production"},
         published: true,
         name: "CUBI PRODUCTION",
         year: 2024,
@@ -138,7 +140,7 @@ const dotationsList = [
     {
         slug: "les-poolettes",
         representant: {nom: "Laetitia", fonction: "pour Les PoOlettes"},
-        rna: {numero: "A2009SAB000004", badge: "badge-rna-les-poolettes-A2009SAB000004.svg", width: 145, url: "https://www.repertoire-national-des-associations.fr/browse/57930-fenetrange/danse/A2009SAB000004/les-poolettes"},
+        rna: {numero: "A2009SAB000004", width: 145, url: "https://www.repertoire-national-des-associations.fr/browse/57930-fenetrange/danse/A2009SAB000004/les-poolettes"},
         published: true,
         name: "Les Poolettes",
         year: 2024,
@@ -155,8 +157,8 @@ const dotationsList = [
     {
         slug: "la-passerelle-52",
         representant: {nom: "Céline Perret", fonction: "Présidente de la Passerelle 52"},
-        rna: {numero: "W521000464", badge: "badge-rna-passerelle-52-W521000464.svg", url: "https://www.repertoire-national-des-associations.fr/browse/52000-chaumont/aide-aux-personnes-en-danger-solitude-desespoir-soutien-psychologique-et-moral/W521000464/la-passerelle"},
-        published: true,
+        rna: {numero: "W521000464", url: "https://www.repertoire-national-des-associations.fr/browse/52000-chaumont/aide-aux-personnes-en-danger-solitude-desespoir-soutien-psychologique-et-moral/W521000464/la-passerelle"},
+        published: false,
         name: "La Passerelle 52",
         year: 2026,
         city: "Chaumont",
@@ -164,6 +166,47 @@ const dotationsList = [
         logo: {src: "la-passerelle-logo.png", alt: "Logo de l'association La Passerelle 52"},
         url: "https://lapasserelle52.fr/",
         reseau: "https://www.facebook.com/LaPasserelle52",
+    },
+
+    // ---------- Nouvelles dotations : année à confirmer ----------
+    // Infos vérifiées sur le RNA (nom, ville, lien). TODO : compléter depuis le tableur
+    // (année, présentation, site/réseau, contact, « Ce que le don a permis »), puis passer published: true.
+    {
+        slug: "equinoxe",
+        rna: {numero: "W543003269", url: "https://www.repertoire-national-des-associations.fr/browse/54000-nancy/lutte-contre-les-discriminations/W543003269/equinoxe"},
+        published: false,
+        name: "Équinoxe",
+        year: 2026,
+        city: "Nancy",
+        description: "Équinoxe est l'association généraliste LGBTI+ de Lorraine-Sud, fondée en janvier 2008 et basée à Nancy. Reconnue d'intérêt général, elle gère le Centre LGBTI+ de Lorraine-Sud.\n" +
+            "- Accueil et écoute.\n" +
+            "- Accompagnement social et juridique.\n" +
+            "- Vie culturelle et conviviale.",
+        logo: {src: "Logo-Equinoxe.png", alt: "Logo de l'association Équinoxe"},
+        url: "https://equinoxe54.com/",
+    },
+    {
+        slug: "imprimerie-batard",
+        rna: {numero: "W543014204", url: "https://www.repertoire-national-des-associations.fr/browse/54000-nancy/diffusion-de-savoirs-societes-savantes-societes-academiques/W543014204/l-imprimerie-batard"},
+        published: false,
+        name: "L'Imprimerie Bâtard",
+        year: 2026,
+        city: "Nancy",
+        description: "L’Imprimerie Bâtard est un atelier de typographie artisanale qui compose manuellement des textes en caractères plomb et bois, puis qui imprime sur presses sans électricité.*\n" +
+            "Éditions diverses avariées · Projets sur commande et sous conditions · Leçons d'un jour et cours du soir.",
+        logo: {src: "imprimerie-batard-logo.jpg", alt: "Logo de l'association L'Imprimerie Bâtard"},
+        url: "https://www.facebook.com/limprimeriebatard/?locale=fr_FR",
+    },
+    {
+        slug: "mirabellug",
+        rna: {numero: "W543005085", url: "https://www.repertoire-national-des-associations.fr/browse/54136-bouxieres-aux-dames/reseaux-internet/W543005085/mirabellug"},
+        published: false,
+        name: "Mirabellug",
+        year: 2026,
+        city: "Bouxières-aux-Dames",
+        description: "Groupe d’ Utilisateurs de Linux et de Logiciels Libres de la région de Nancy, association loi de 1901 à but non lucratif dont l’objectif est de partager des expériences autour des logiciels libres, de les promouvoir et les faire découvrir au plus grand nombre. Promotion des formats ouverts, qui contribue à l’interopérabilité des données.", // TODO : présentation (tableur)
+        logo: {src: "logo_mirabellug.svg", alt: "Logo de l'association Mirabellug"},
+        url: "https://mirabellug.org/",
     },
 
     /* MODÈLE DE FICHE COMPLÈTE (à titre d'exemple)
