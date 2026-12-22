@@ -62,6 +62,9 @@ const dotationsList = [
         logo: {src: "petits-debrouillards-grand-est-logo.png", alt: "Logo des Petits Débrouillards"},
         url: "https://lespetitsdebrouillards.org/",
         reseau: "https://www.facebook.com/lespetitsdebrouillardsofficiel",
+        realisations: [
+            "Ce don a permis de soutenir le développement d'activités de culture scientifique auprès des jeunes, notamment dans les quartiers prioritaires, comme par exemple les Cités Débrouillardes prenant place en pieds d'immeubles pendant les vacances d'été.",
+        ],
     },
     {
         slug: "un-toit-pour-les-migrants",
